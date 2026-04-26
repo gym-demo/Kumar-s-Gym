@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kumar's Gym | Best Fitness Center in Cubbonpete, Bengaluru</title>
+    <meta name="description" content="Join Kumar's Gym in Cubbonpete, Bengaluru. Professional strength training, cardio, and weight loss programs. Start your fitness journey today!">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-red: #e63946;
+            --primary-orange: #f3722c;
+            --dark-bg: #0a0a0a;
+            --card-bg: #1a1a1a;
+            --text-light: #f8f9fa;
+            --text-white: #adb5bd;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .nav-link, .btn {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- Navbar --- */
+        .navbar {
+            background: rgba(0, 0, 0, 0.95);
+            border-bottom: 2px solid var(--primary-red);
+            transition: all 0.3s;
+        }
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-light) !important;
+        }
+        .navbar-brand span { color: var(--primary-red); }
+        .nav-link {
+            color: var(--text-light) !important;
+            margin: 0 10px;
+            font-weight: 500;
+        }
+        .nav-link:hover { color: var(--primary-orange) !important; }
+
+        /* --- Hero --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .hero h1 { font-size: 4rem; font-weight: 700; }
+        .hero p { font-size: 1.2rem; max-width: 800px; margin: 20px auto; color: var(--text-white); }
+
+        /* --- Global Sections --- */
+        section { padding: 80px 0; }
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .section-title h2 { font-size: 2.5rem; position: relative; display: inline-block; padding-bottom: 10px; }
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary-red);
+        }
+
+        /* --- Cards --- */
+        .service-card, .plan-card {
+            background: var(--card-bg);
+            border: 1px solid #333;
+            padding: 30px;
+            border-radius: 10px;
+            transition: transform 0.3s, border-color 0.3s;
+            height: 100%;
+        }
+        .service-card:hover, .plan-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-red);
+        }
+        .service-icon { font-size: 3rem; color: var(--primary-red); margin-bottom: 20px; }
+
+        /* --- Buttons --- */
+        .btn-primary-custom {
+            background: var(--primary-red);
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+        .btn-primary-custom:hover { background: #b91d2a; transform: scale(1.05); }
+        .btn-outline-custom {
+            border: 2px solid var(--primary-red);
+            color: white;
+            padding: 10px 28px;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+        .btn-outline-custom:hover { background: var(--primary-red); }
+
+        /* --- Gallery --- */
+        .gallery-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .gallery-img:hover { opacity: 0.7; }
+
+        /* --- Contact --- */
+        .contact-info-box { margin-bottom: 30px; }
+        .contact-info-box i { color: var(--primary-red); font-size: 1.5rem; margin-right: 15px; }
+        .form-control {
+            background: #222;
+            border: 1px solid #444;
+            color: white;
+            padding: 12px;
+        }
+        .form-control:focus {
+            background: #2a2a2a;
+            border-color: var(--primary-red);
+            color: white;
+            box-shadow: none;
+        }
+
+        /* --- Utilities --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            section { padding: 50px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/919902797385" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Header -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">KUMAR'S <span>GYM</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#plans">Plans</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a href="tel:09902797385" class="btn btn-primary-custom d-none d-lg-block">Call Now</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container" data-aos="zoom-in">
+            <h1 class="display-2 mb-3">Build Strength. Stay Fit.<br>Train at <span style="color:var(--primary-red)">Kumar's Gym</span>.</h1>
+            <p class="mb-5">A professional fitness center in Cubbonpete, Bengaluru for strength training, cardio, weight loss, and personal fitness goals.</p>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <a href="tel:09902797385" class="btn btn-primary-custom btn-lg">Call Now</a>
+                <a href="#contact" class="btn btn-outline-custom btn-lg">Book Free Trial</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-right">
+                    <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=2070&auto=format&fit=crop" class="img-fluid rounded shadow" alt="Kumar's Gym Training">
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <h2 class="mb-4">Why Kumar's Gym?</h2>
+                    <p>Kumar's Gym is more than just a place to workout; it's a hub for personal transformation and community strength in the heart of Cubbonpete, Bengaluru. We believe in the power of discipline, hard work, and expert guidance.</p>
+                    <p>Whether you are a beginner taking your first step or an athlete pushing your limits, our environment is designed to motivate and support you. With a focus on sustainable fitness and functional strength, we help you build the best version of yourself.</p>
+                    <ul class="list-unstyled mt-4">
+                        <li><i class="fas fa-check-circle text-danger me-2"></i> Dedicated Local Fitness Community</li>
+                        <li><i class="fas fa-check-circle text-danger me-2"></i> Result-Oriented Training Programs</li>
+                        <li><i class="fas fa-check-circle text-danger me-2"></i> Supportive Environment for All Levels</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="bg-black">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Our Services</h2>
+            </div>
+            <div class="row g-4">
+                <!-- Service Cards -->
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-card text-center">
+                        <i class="fas fa-dumbbell service-icon"></i>
+                        <h3>Strength Training</h3>
+                        <p class="text-white">Master the art of lifting with our professional free weights and machines.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-card text-center">
+                        <i class="fas fa-running service-icon"></i>
+                        <h3>Cardio Training</h3>
+                        <p class="text-white">Boost your heart health and stamina with our modern treadmill and cycles.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-card text-center">
+                        <i class="fas fa-user-ninja service-icon"></i>
+                        <h3>Personal Training</h3>
+                        <p class="text-white">1-on-1 coaching tailored specifically to your body and lifestyle goals.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
+                    <div class="service-card text-center">
+                        <i class="fas fa-weight service-icon"></i>
+                        <h3>Weight Loss</h3>
+                        <p class="text-white">Structured workout and diet plans to help you shed those extra pounds safely.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up">
+                    <div class="service-card text-center">
+                        <i class="fas fa-fire service-icon"></i>
+                        <h3>Muscle Gain</h3>
+                        <p class="text-white">High-intensity routines focused on hypertrophy and mass building.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-card text-center">
+                        <i class="fas fa-bolt service-icon"></i>
+                        <h3>Functional Training</h3>
+                        <p class="text-white">Improve your daily mobility and agility with functional movements.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-card text-center">
+                        <i class="fas fa-clipboard-check service-icon"></i>
+                        <h3>Fitness Assessment</h3>
+                        <p class="text-white">Regular body measurement and performance tracking to monitor progress.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-card text-center">
+                        <i class="fas fa-apple-alt service-icon"></i>
+                        <h3>Diet Guidance</h3>
+                        <p class="text-white">Personalized nutrition advice to complement your hard work in the gym.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facilities Section -->
+    <section>
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>World-Class Facilities</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="zoom-in">
+                    <div class="p-4 border-start border-danger border-4 bg-dark">
+                        <h4>Modern Equipment</h4>
+                        <p class="text-white">High-quality machines and free weights for all muscle groups.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="p-4 border-start border-danger border-4 bg-dark">
+                        <h4>Clean Environment</h4>
+                        <p class="text-white">Hygienic and well-maintained workout spaces for your comfort.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="p-4 border-start border-danger border-4 bg-dark">
+                        <h4>Expert Trainers</h4>
+                        <p class="text-white">Get guidance from experienced professionals who care about your form.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="p-4 border-start border-danger border-4 bg-dark">
+                        <h4>Flexible Timings</h4>
+                        <p class="text-white">Morning and evening slots to fit your busy Bengaluru lifestyle.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="p-4 border-start border-danger border-4 bg-dark">
+                        <h4>Beginner Friendly</h4>
+                        <p class="text-white">Special attention for newcomers to help them learn the basics right.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="500">
+                    <div class="p-4 border-start border-danger border-4 bg-dark">
+                        <h4>Motivational Vibes</h4>
+                        <p class="text-white">High-energy music and a community that pushes you to succeed.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Plans Section -->
+    <section id="plans" class="bg-black">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Membership Plans</h2>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-4" data-aos="fade-up">
+                    <div class="plan-card text-center">
+                        <h3 class="mb-4">Monthly Plan</h3>
+                        <ul class="list-unstyled text-start mb-4">
+                            <li><i class="fas fa-check text-success me-2"></i> Full Access to Gym</li>
+                            <li><i class="fas fa-check text-success me-2"></i> Initial Assessment</li>
+                            <li><i class="fas fa-check text-success me-2"></i> Locker Facility</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-outline-custom w-100">Contact for Price</a>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="plan-card text-center border-danger">
+                        <div class="badge bg-danger mb-3">MOST POPULAR</div>
+                        <h3 class="mb-4">Quarterly Plan</h3>
+                        <ul class="list-unstyled text-start mb-4">
+                            <li><i class="fas fa-check text-success me-2"></i> 3 Months Unlimited Access</li>
+                            <li><i class="fas fa-check text-success me-2"></i> Free Diet Consultation</li>
+                            <li><i class="fas fa-check text-success me-2"></i> 2 Personal Training Sessions</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-primary-custom w-100">Contact for Price</a>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="plan-card text-center">
+                        <h3 class="mb-4">Yearly Plan</h3>
+                        <ul class="list-unstyled text-start mb-4">
+                            <li><i class="fas fa-check text-success me-2"></i> Best Value for Money</li>
+                            <li><i class="fas fa-check text-success me-2"></i> Quarterly Progress Review</li>
+                            <li><i class="fas fa-check text-success me-2"></i> Priority Support</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-outline-custom w-100">Contact for Price</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Our Gallery</h2>
+            </div>
+            <div class="row g-3">
+                <div class="col-6 col-md-4 col-lg-3"><img src="https://images.unsplash.com/photo-1593079831268-3381b0db4a77?q=80&w=2069&auto=format&fit=crop" class="gallery-img" alt="Gym Interior"></div>
+                <div class="col-6 col-md-4 col-lg-3"><img src="https://lh3.googleusercontent.com/p/AF1QipNDh-ebv6KHIoMTEcG3ZjZskmTR_5cO-H9R-2_G=w243-h244-n-k-no-nu" alt="Gym Workout"></div>
+                <div class="col-6 col-md-4 col-lg-3"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=2070&auto=format&fit=crop" class="gallery-img" alt="Weights"></div>
+                <div class="col-6 col-md-4 col-lg-3"><img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=2070&auto=format&fit=crop" class="gallery-img" alt="Dumbbells"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="bg-black">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Member Stories</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up">
+                    <div class="service-card">
+                        <p class="fst-italic">"Best gym in the Cubbonpete area. The trainers are very helpful and the atmosphere is pure motivation. I lost 8kg in 3 months here!"</p>
+                        <h5 class="text-danger mt-3">- Rahul Sharma</h5>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-card">
+                        <p class="fst-italic">"Value for money. The equipment is modern and the gym is kept very clean. Highly recommend for strength training enthusiasts."</p>
+                        <h5 class="text-danger mt-3">- Priya K.</h5>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-card">
+                        <p class="fst-italic">"I love the early morning sessions. The flexibility of timings is great for working professionals like me. Good vibes only!"</p>
+                        <h5 class="text-danger mt-3">- Naveen Kumar</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Get In Touch</h2>
+            </div>
+            <div class="row">
+                <div class="col-lg-5 mb-5 mb-lg-0" data-aos="fade-right">
+                    <div class="contact-info-box d-flex align-items-center">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h5>Address</h5>
+                            <p class="text-white mb-0">#13/1, Banappa, 7th Cross Road, Bannappa Park Rd, Cubbonpete, Bengaluru, 560002</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-box d-flex align-items-center">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <h5>Phone</h5>
+                            <p class="text-white mb-0">099027 97385</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-box d-flex align-items-center">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h5>Business Hours</h5>
+                            <p class="text-white mb-0 small">Mon-Sat: 5:30 AM – 10:30 AM, 4 PM – 10 PM<br>Sunday: Closed</p>
+                        </div>
+                    </div>
+                    <!-- Map Placeholder -->
+                    <div class="ratio ratio-16x9 mt-4 rounded overflow-hidden shadow">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.9715781358315!2d77.5815617!3d12.9715987!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae167199027973%3A0x7d6a78864703b174!2sKumar's%20Gym!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+                <div class="col-lg-7" data-aos="fade-left">
+                    <div class="bg-dark p-4 p-md-5 rounded border border-secondary shadow">
+                        <h3 class="mb-4">Inquiry Form</h3>
+                        <form id="contactForm">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <input type="text" class="form-control" placeholder="Your Name" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="tel" class="form-control" placeholder="Phone Number" required>
+                                </div>
+                                <div class="col-12">
+                                    <select class="form-select form-control">
+                                        <option selected>Select Fitness Goal</option>
+                                        <option>Weight Loss</option>
+                                        <option>Muscle Gain</option>
+                                        <option>Body Transformation</option>
+                                        <option>General Fitness</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <textarea class="form-control" rows="4" placeholder="Your Message"></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary-custom w-100 py-3 mt-2">Submit Inquiry</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-5 border-top border-secondary">
+        <div class="container text-center text-md-start">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h3 class="text-white mb-4">KUMAR'S <span>GYM</span></h3>
+                    <p class="text-white">Empowering the residents of Cubbonpete with quality fitness training and support. Join us and change your life.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="text-white mb-4">Quick Links</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="#home" class="text-white text-decoration-none">Home</a></li>
+                        <li><a href="#about" class="text-white text-decoration-none">About Us</a></li>
+                        <li><a href="#services" class="text-white text-decoration-none">Services</a></li>
+                        <li><a href="#contact" class="text-white text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="text-white mb-4">Contact Info</h5>
+                    <p class="text-white mb-1"><i class="fas fa-phone me-2 text-danger"></i> 099027 97385</p>
+                    <p class="text-white mb-1"><i class="fas fa-map-marker-alt me-2 text-danger"></i> #13/1, Cubbonpete, Bengaluru</p>
+                </div>
+            </div>
+            <hr class="my-4 bg-secondary">
+            <div class="text-center text-white">
+                <p class="mb-0">&copy; 2024 Kumar's Gym. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+
+        // Smooth Scroll for Nav Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Simple Form Submission Logic
+        document.getElementById('contactForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const messageBox = document.createElement('div');
+            messageBox.className = 'alert alert-success mt-3';
+            messageBox.innerHTML = 'Thank you! Your inquiry has been sent. We will call you soon.';
+            this.appendChild(messageBox);
+            this.reset();
+            setTimeout(() => messageBox.remove(), 5000);
+        });
+
+        // Navbar scroll effect
+        window.onscroll = function() {
+            var navbar = document.querySelector(".navbar");
+            if (window.pageYOffset > 50) {
+                navbar.style.padding = "10px 0";
+            } else {
+                navbar.style.padding = "20px 0";
+            }
+        };
+    </script>
+</body>
+</html>
